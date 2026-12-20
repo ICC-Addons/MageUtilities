@@ -1,0 +1,6 @@
+package-as: MyAddon
+
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
