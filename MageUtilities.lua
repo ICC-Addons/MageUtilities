@@ -1,8 +1,8 @@
--- My Addon
+-- MageUtilities
 -- One or two lines about what the addon does and how.
 
 local ADDON_NAME, ns = ...
-local PREFIX = "|cffffc740My Addon:|r "
+local PREFIX = "|cffffc740MageUtilities:|r "
 
 -- Every ICC-Addons window uses the shared theme in Theme.lua (flat dark
 -- panels, thin borders, gold accent). Build windows and controls with it
@@ -29,8 +29,8 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, name)
     if event == "ADDON_LOADED" and name == ADDON_NAME then
-        MyAddonDB = MyAddonDB or {}
-        db = MyAddonDB
+        MageUtilitiesDB = MageUtilitiesDB or {}
+        db = MageUtilitiesDB
         for k, v in pairs(DEFAULTS) do
             if db[k] == nil then db[k] = v end
         end
@@ -45,7 +45,7 @@ local window
 
 local function ShowWindow()
     if not window then
-        window = T.MakeWindow("MyAddonWindow", 320, 150, "My Addon", "Interface\\Icons\\INV_Misc_QuestionMark")
+        window = T.MakeWindow("MageUtilitiesWindow", 320, 150, "MageUtilities", "Interface\\Icons\\INV_Misc_QuestionMark")
         window:SetPoint("CENTER")
         T.MakeMovable(window)
         window.sub:SetText("Settings")
@@ -65,8 +65,8 @@ end
 ---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
-SLASH_MYADDON1 = "/myaddon"
-SlashCmdList.MYADDON = function(msg)
+SLASH_MAGEUTILITIES1 = "/mageutilities"
+SlashCmdList.MAGEUTILITIES = function(msg)
     local cmd = (msg or ""):lower():match("^%s*(%S*)")
     if cmd == "config" then
         ShowWindow()
@@ -75,14 +75,14 @@ SlashCmdList.MYADDON = function(msg)
         Print(db.enabled and "enabled" or "disabled")
     else
         Print("status: " .. (db.enabled and "on" or "off"))
-        Print("/myaddon on | off | config")
+        Print("/mageutilities on | off | config")
     end
 end
 
 -- ICC-Addons minimap button (see Theme.lua)
 select(2, ...).Theme.AddLauncher({
-    name = "My Addon",
+    name = "MageUtilities",
     icon = "Interface\\Icons\\INV_Misc_QuestionMark",
     desc = "One line about what it does",
-    onClick = function() SlashCmdList.MYADDON("") end,
+    onClick = function() SlashCmdList.MAGEUTILITIES("") end,
 })
