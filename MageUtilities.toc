@@ -1,9 +1,10 @@
 ## Interface: 16001
-## Title: MageUtilities
+## Title: Mage Utilities
 ## Notes: Mage helpers, starting with an Arcane Blast stack tracker.
 ## Author: TheRhadamanthos
 ## Version: 0.1.0
 ## SavedVariables: MageUtilitiesDB, ICCAddonsDB
 
 Theme.lua
+ArcaneBlast.lua
 MageUtilities.lua
